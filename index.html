@@ -211,6 +211,75 @@ footer{background:linear-gradient(180deg,#07101a,#020610);color:#fff;padding:36p
 }
 @media (max-width:520px){
   .brand h1{font-size:1rem}
+  /* Ajustes para la barra de navegación en móviles */
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .brand {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  nav.primary {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  #themeToggle {
+    margin-left: 0;
+    width: auto;
+  }
+  /* Ajustes para el hero en móviles */
+  .banner .hero-inner {
+    padding: 18px;
+    font-size: 0.9rem;
+  }
+  .banner .hero-inner h2 {
+    font-size: 1.8rem;
+  }
+  .banner .hero-inner p {
+    font-size: 0.95rem;
+  }
+  .banner .hero-inner .btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  /* Ajustes para las cards en móviles */
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    margin-bottom: 12px;
+  }
+  /* Ajustes para formularios en móviles */
+  #reservForm, #customerForm, #contacto form {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  #reservForm div, #customerForm div, #contacto form div {
+    grid-column: auto !important; /* Anula el grid-column: 1 / -1 para que los elementos se apilen */
+  }
+  #reservForm button, #customerForm button, #contacto form button {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-grid div {
+    margin-bottom: 20px;
+  }
+  .footer-grid img {
+    margin: 0 auto 10px auto;
+  }
 }
 
 /* Estilos para la barra de navegación más compacta */
@@ -387,9 +456,67 @@ form textarea.input {
   margin-bottom: 0; /* Elimina el margen inferior extra */
 }
 
+/* Mejoras para el formulario de reservación */
+#reservForm {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+#reservForm label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blue-deep);
+  margin-bottom: 8px;
+}
+
+#reservForm .input {
+  border: 1px solid #c0c0c0;
+  background-color: #fff;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+}
+
+#reservForm .input:focus {
+  border-color: var(--gold-2);
+  box-shadow: 0 0 0 4px rgba(255,138,0,0.15);
+}
+
+#reservForm .btn-primary {
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+#reservForm .btn-secondary {
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+body.theme-dark #reservForm {
+  background: #2a2a2a;
+  border-color: #444;
+}
+
+body.theme-dark #reservForm label {
+  color: #e0e0e0;
+}
+
+body.theme-dark #reservForm .input {
+  background-color: #333;
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+body.theme-dark #reservForm .input::placeholder {
+  color: #a0a0a0;
+}
+
 </style>
   <!-- Preload hero principal para mejor LCP -->
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1505691723518-36a9c4019b8e?auto=format&fit=crop&w=1600&q=80">
+  <link rel="preload" as="image" href="hotel1.JPG">
 </head>
 <body>
 
@@ -427,7 +554,7 @@ form textarea.input {
         <div class="suggest-card">
           <div class="s-grid">
             <div class="s-list" id="sList" aria-live="polite"></div>
-            <div class="s-preview" id="sPreview"></div>
+            <div class="s-preview" id="s-preview"></div>
           </div>
         </div>
       </div>
@@ -584,6 +711,22 @@ form textarea.input {
           <h4>Acuerdo de Desarrollo Web</h4>
           <p style="color:var(--muted); text-align:justify;">Este documento establece los objetivos y acuerdos para el desarrollo del sitio web de Villa Bonita. El objetivo principal es crear una plataforma digital intuitiva y atractiva que refleje la exclusividad y la belleza natural de nuestro hotel, facilitando la interacción con nuestros huéspedes y la gestión de reservas. Se acuerda que el diseñador web entregará un producto funcional y estético, cumpliendo con los plazos y especificaciones acordados. Cualquier modificación o adición fuera del alcance inicial será discutida y acordada por ambas partes.</p>
           <div style="margin-top:20px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+            <div style="text-align:center;">
+              <p>_________________________</p>
+              <p>Firma del Diseñador</p>
+            </div>
+            <div style="text-align:center;">
+              <p>_________________________</p>
+              <p>Firma de Miss Candy</p>
+            </div>
+            <div style="text-align:center;">
+              <p>_________________________</p>
+              <p>Firma de Miss Katherine</p>
+            </div>
+            <div style="text-align:center;">
+              <p>_________________________</p>
+              <p>Firma de Su Servidor</p>
+            </div>
           </div>
         </div>
       </form>
@@ -763,8 +906,8 @@ form textarea.input {
         <input id="payCVC" class="input" placeholder="CVC (3 dígitos)" style="width:120px">
       </div>
       <div style="display:flex;gap:8px;margin-top:12px">
-        <button id="paySubmit" class="btn btn-primary">Pagar (simulado)</button>
-        <button id="payClose" class="btn btn-secondary">Cerrar</button>
+        <button id="paySubmit" type="button" class="btn btn-primary">Pagar (simulado)</button>
+        <button id="payClose" type="button" class="btn btn-secondary">Cerrar</button>
       </div>
     </div>
   </div>
@@ -783,15 +926,15 @@ form textarea.input {
         </select>
         <textarea id="infoMsg" class="input" placeholder="Escribe tu consulta..." style="min-height:120px"></textarea>
         <div style="display:flex;gap:8px;margin-top:8px">
-          <button id="infoSend" class="btn btn-primary">Enviar</button>
-          <button id="infoCancel" class="btn btn-secondary">Cancelar</button>
+          <button id="infoSend" type="button" class="btn btn-primary">Enviar</button>
+          <button id="infoCancel" type="button" class="btn btn-secondary">Cancelar</button>
         </div>
       </div>
       <div id="infoSuccess" style="display:none;margin-top:12px;text-align:center">
         <div style="font-size:44px;color:#22c55e">✔️</div>
         <h4>Enviado con éxito</h4>
         <p style="color:var(--muted)">Recibirás la información a tu correo en breve.</p>
-        <div style="margin-top:10px"><button id="infoCloseOk" class="btn btn-primary">Cerrar</button></div>
+        <div style="margin-top:10px"><button id="infoCloseOk" type="button" class="btn btn-primary">Cerrar</button></div>
       </div>
     </div>
   </div>
@@ -804,8 +947,8 @@ form textarea.input {
       <h3 id="confirmMessage">¿Confirmar?</h3>
       <p id="confirmNote" style="color:var(--muted)"></p>
       <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
-        <button id="confirmYes" class="btn btn-primary">Sí</button>
-        <button id="confirmNo" class="btn btn-secondary">No</button>
+        <button id="confirmYes" type="button" class="btn btn-primary">Sí</button>
+        <button id="confirmNo" type="button" class="btn btn-secondary">No</button>
       </div>
     </div>
   </div>
@@ -818,7 +961,7 @@ form textarea.input {
       <div style="font-size:48px;color:var(--gold)">🎉</div>
       <h3 id="successTitle">Operación completada</h3>
       <p id="successMsg" style="color:var(--muted)">Gracias. Recibirás confirmación por correo.</p>
-      <div style="margin-top:10px"><button id="successClose" class="btn btn-primary">Cerrar</button></div>
+      <div style="margin-top:10px"><button id="successClose" type="button" class="btn btn-primary">Cerrar</button></div>
     </div>
   </div>
 </div>
@@ -900,7 +1043,7 @@ form textarea.input {
     </div>
 
     <div style="text-align:center;margin-top:18px;color:rgba(255,255,255,0.75)">
-      © Villa Bonita — Todos los derechos reservados — Jonathan Omar Soto Chavez — Diseño: Kevin Galvez
+      © Villa Bonita — Todos los derechos reservados — Jonathan Omar Soto Chavez — Diseño: Kevin Galcez
     </div>
   </div>
 </footer>
@@ -944,7 +1087,7 @@ const DATA = {
     type:'room',
     title:'Cuarto de dos camas matrimoniales',
     price:'Q1,350 / noche',
-    images:['imagen9.jpg'], // imagen de la habitación amplia con dos camas dobles
+    images:['hotel1.JPG'], // Cambiado a hotel1.JPG
     desc:'Disfrute de una habitación moderna y luminosa con dos camas dobles con cabeceras acolchadas, mantas a cuadros y una banca tipo ottoman al pie de las camas. Espacios amplios con luz natural, aire acondicionado, detalles minimalistas y una vista exterior relajante, ideal para una estancia cómoda y elegante en Villa Bonita.',
     specs:{Cama:'Dos camas dobles','Tamaño':'65 m²','Capacidad':'4 adultos'}
 },
@@ -961,7 +1104,7 @@ const DATA = {
     type:'room',
     title:'Cabaña Eco',
     price:'Q1,100 / noche',
-    images:['imagen3.JPG'],
+    images:['hotel1.JPG'], // Cambiado a hotel1.JPG
     desc:'Cabaña sostenible inmersa en el bosque, perfecta para desconectar.',
     specs:{Material:'Madera certificada','Capacidad':'2-4 personas'}
   },
@@ -969,7 +1112,7 @@ const DATA = {
     type:'room',
     title:'Suite Vista Lago',
     price:'Q1,450 / noche',
-    images:['imagen8.jpg'], // imagen del pasillo exterior junto al mar
+    images:['hotel1.JPG'], // Cambiado a hotel1.JPG
     desc:'Disfrute de un pasillo exterior luminoso con paredes blancas y suelos claros, rodeado de vegetación y con vistas al mar y al jardín. Acceso a habitaciones con puertas de madera y detalles rústicos, combinando comodidad y estilo costero, ideal para recorrer y disfrutar del entorno natural de Villa Bonita.',
     specs:{Cama:'King','Vistas':'Lago y mar','Baño':'Ducha y bañera'}
 },
@@ -996,7 +1139,7 @@ const DATA = {
     type:'service',
     title:'Spa & Masajes',
     price:'Q85 - Q320',
-    images:['imagen11.jpg'], // imagen del jacuzzi moderno y lujoso
+    images:['hotel1.JPG'], // Cambiado a hotel1.JPG
     desc:'Disfrute de un baño de hidromasaje en nuestra bañera semicircular de diseño moderno con jets relajantes, reposacabezas ergonómicos y un entorno minimalista de lujo. Perfecto para complementar masajes, tratamientos faciales y rituales de bienestar en un ambiente privado y elegante.',
     specs:{Servicios:'Masajes, faciales, rituales','Duración':'30-120 minutos'}
 },
@@ -1005,7 +1148,7 @@ const DATA = {
     type:'service',
     title:'Cuarto de dos camas matrimoniales"',
     price:'Q120 - Q350',
-    images:['imagen12.jpg'], // imagen de la habitación rústico-moderna con dos camas dobles
+    images:['hotel1.JPG'], // Cambiado a hotel1.JPG
     desc:'Relájese en un espacio amplio y acogedor con dos camas dobles de estilo rústico-moderno, cabeceras acolchadas, detalles de madera natural y un banco acolchado al pie de las camas. La habitación combina iluminación natural, tonos neutros y decoración elegante inspirada en la naturaleza, ofreciendo comodidad y un ambiente cálido para sus estancias en Villa Bonita.',
     specs:{Cama:'Dos camas dobles','Tamaño':'60 m²','Capacidad':'4 adultos'}
 },
@@ -1027,65 +1170,7 @@ const DATA = {
     desc:'Excursiones locales, caminatas guiadas y experiencias culturales.',
     specs:{Duración:'Medio día / Día completo','Incluye':'Transporte y guía'}
   },
-  
-
-  /* Productos tienda (se mantienen para búsqueda, pero no se mostrarán en la sección "Tienda" ni se podrán "comprar") */
-  'prod-gift':{
-    type:'product',
-    title:'Gift Card — Experiencia Villa',
-    price:'Q500',
-    images:['hotel1.JPG'],
-    desc:'Gift card digital redimible por hospedaje o servicios. Válida 12 meses.',
-    specs:{Validez:'12 meses','Tipo':'Digital'}
-  },
-  'prod-spa-kit':{
-    type:'product',
-    title:'Kit Spa Orgánico',
-    price:'Q240',
-    images:['hotel1.JPG'],
-    desc:'Aceite 100ml, sales 500g y vela aromática — empaque eco-amigable.',
-    specs:{Contenido:'Aceite, sales, vela','Material':'Envase reciclable'}
-  },
-  'prod-gorra':{
-    type:'product',
-    title:'Gorra Villa Bonita',
-    price:'Q80',
-    images:['hotel1.JPG'],
-    desc:'100% algodón premium, bordado exclusivo del hotel.',
-    specs:{Material:'Algodón','Tallas':'S/M/L'}
-  },
-  'prod-mochila':{
-    type:'product',
-    title:'Mochila de Viaje',
-    price:'Q190',
-    images:['hotel1.JPG'],
-    desc:'Resistente, compartimento para laptop y bolsillo seguro.',
-    specs:{Material:'Nylon reforzado','Compartimentos':'5'}
-  },
-  'prod-gastro':{
-    type:'product',
-    title:'Experiencia Gastronómica (2 personas)',
-    price:'Q260',
-    images:['hotel1.JPG'],
-    desc:'Menú degustación 5 tiempos con opción maridaje.',
-    specs:{Personas:'2','Incluye':'Menú 5 tiempos'}
-  },
-  'prod-copa':{
-    type:'product',
-    title:'Copa Exclusiva Villa',
-    price:'Q45',
-    images:['hotel1.JPG'],
-    desc:'Copa de cristal con logo grabado, ideal para recuerdos.',
-    specs:{Material:'Cristal','Tamaño':'350ml'}
-  },
-  'prod-set-decor':{
-    type:'product',
-    title:'Set Decorativo - Hogar',
-    price:'Q320',
-    images:['hotel1.JPG'],
-    desc:'Set de motivos inspirados en Villa Bonita para decoración.',
-    specs:{Piezas:'3','Material':'Cerámica artesanal'}
-  }
+  // Productos de tienda eliminados
 };
 
 /* =========================================================================
